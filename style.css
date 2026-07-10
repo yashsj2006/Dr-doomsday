@@ -1,4 +1,4 @@
-/* Reset and general styling */
+/* Reset and basic setup */
 * {
     box-sizing: border-box;
 }
@@ -8,198 +8,558 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background: radial-gradient(circle, #e0f7fa, #80deea); /* Soft blue background */
+    background-color: #0c1012; /* Very dark moody background */
+    background: radial-gradient(circle at center, #1a2428 0%, #050708 100%);
     margin: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden; /* Prevent scrolling if it gets too tall */
 }
 
-/* Pikachu Container */
-.pikachu {
+/* Main Container */
+.doom-full {
     position: relative;
-    width: 320px;
-    height: 380px;
+    width: 400px;
+    height: 750px;
+    transform: scale(0.9); /* Scale to fit viewport if needed */
 }
 
-/* Head */
-.head {
-    position: absolute;
-    bottom: 20px;
-    left: 35px;
-    width: 250px;
-    height: 220px;
-    background-color: #fce205; /* Pikachu yellow */
-    border-radius: 45% 45% 40% 40%;
-    border: 4px solid #000;
-    z-index: 10;
-    box-shadow: inset -10px -10px 20px rgba(220, 180, 0, 0.4);
-}
+/* =========================================
+   COLORS & GRADIENTS VARIABLES
+   (Using standard CSS since preprocessors aren't available)
+   Green: #0f2516 (base), #1d3a24 (light), #07150a (dark)
+   Metal: #aab1b5 (light), #6e767b (mid), #3a4145 (dark), #111 (shadow)
+========================================= */
 
-/* Ears */
-.ear {
+/* =========================================
+   1. CAPE (Background)
+========================================= */
+.cape {
     position: absolute;
+    top: 150px;
+    left: 20px;
+    width: 360px;
+    height: 580px;
+    background: linear-gradient(to bottom, #07150a 0%, #0c2011 50%, #050e07 100%);
+    border-radius: 40px 40px 10px 10px;
+    z-index: 1;
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+}
+.cape-fold {
+    position: absolute;
+    height: 100%;
     width: 60px;
-    height: 160px;
-    background-color: #fce205;
-    border: 4px solid #000;
-    z-index: 5;
-    overflow: hidden;
-    box-shadow: inset -5px -5px 10px rgba(220, 180, 0, 0.4);
+    background: linear-gradient(to right, rgba(0,0,0,0.5), transparent, rgba(0,0,0,0.5));
+}
+.cape-fold.f1 { left: 80px; }
+.cape-fold.f2 { right: 80px; }
+
+/* =========================================
+   2. LEGS & BOOTS
+========================================= */
+.legs {
+    position: absolute;
+    bottom: 0;
+    left: 80px;
+    width: 240px;
+    height: 250px;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+}
+.leg {
+    position: relative;
+    width: 80px;
+    height: 100%;
+}
+.leg.left { transform: rotate(5deg); }
+.leg.right { transform: rotate(-5deg); }
+
+.thigh {
+    position: absolute;
+    top: 0;
+    left: 10px;
+    width: 60px;
+    height: 100px;
+    background: linear-gradient(to right, #111, #333, #111);
+    border-radius: 10px;
+}
+.knee {
+    position: absolute;
+    top: 90px;
+    left: 5px;
+    width: 70px;
+    height: 40px;
+    background: linear-gradient(135deg, #7e868b, #3a4145);
+    border-radius: 20px;
+    box-shadow: inset 2px 2px 5px rgba(255,255,255,0.3), 0 5px 10px rgba(0,0,0,0.8);
+    z-index: 3;
+}
+.boot {
+    position: absolute;
+    top: 110px;
+    left: 0;
+    width: 80px;
+    height: 130px;
+    background: linear-gradient(to right, #3a4145, #7e868b, #222);
+    border-radius: 15px 15px 0 0;
+    clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
+}
+.boot-plate {
+    position: absolute;
+    width: 100%;
+    height: 20px;
+    background: linear-gradient(to bottom, #7e868b, #3a4145);
+    border-bottom: 2px solid #111;
+    border-top: 1px solid rgba(255,255,255,0.4);
+}
+.boot-plate.p1 { top: 30px; }
+.boot-plate.p2 { top: 60px; }
+
+.boot-foot {
+    position: absolute;
+    bottom: -10px;
+    left: -10px;
+    width: 100px;
+    height: 35px;
+    background: linear-gradient(to bottom, #4a5155, #111);
+    border-radius: 40% 40% 10px 10px;
+    box-shadow: inset 0 5px 5px rgba(255,255,255,0.2);
 }
 
-.ear.left {
+/* =========================================
+   3. TUNIC SKIRT
+========================================= */
+.tunic-skirt {
+    position: absolute;
+    top: 360px;
+    left: 90px;
+    width: 220px;
+    height: 220px;
+    background: linear-gradient(to bottom, #0f2516, #07150a);
+    z-index: 3;
+    clip-path: polygon(0 0, 100% 0, 90% 100%, 50% 95%, 10% 100%);
+    box-shadow: inset 0 20px 30px rgba(0,0,0,0.8);
+}
+.pleat {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 40px;
+    background: linear-gradient(to right, rgba(0,0,0,0.6), transparent, rgba(0,0,0,0.6));
+}
+.pleat.p1 { left: 20px; }
+.pleat.p2 { left: 90px; }
+.pleat.p3 { right: 20px; }
+
+/* =========================================
+   4. TORSO & BELT
+========================================= */
+.torso {
+    position: absolute;
+    top: 200px;
+    left: 100px;
+    width: 200px;
+    height: 180px;
+    background: #111;
+    z-index: 4;
+    border-radius: 20px;
+}
+.chest-plate {
+    position: absolute;
+    top: 40px;
+    left: 30px;
+    width: 140px;
+    height: 80px;
+    background: #1a1a1a;
+    border: 2px solid #333;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 5px;
+    gap: 5px;
+}
+.pattern-box {
+    width: 60px;
+    height: 30px;
+    border: 1px solid #444;
+    background: repeating-linear-gradient(45deg, #222, #222 2px, #111 2px, #111 4px);
+}
+
+.belt {
+    position: absolute;
+    bottom: 10px;
+    left: -10px;
+    width: 220px;
+    height: 45px;
+    background: linear-gradient(to bottom, #222, #000, #222);
+    border-radius: 5px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.8);
+}
+.buckle {
+    position: absolute;
+    top: -5px;
+    left: 80px;
+    width: 60px;
+    height: 55px;
+    background: linear-gradient(135deg, #aab1b5, #5a6165);
+    border-radius: 10px;
+    box-shadow: inset 2px 2px 5px rgba(255,255,255,0.5), 0 5px 10px rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%); /* Stylized shape */
+}
+.buckle-inner {
+    width: 35px;
+    height: 35px;
+    background: #111;
+    border-radius: 5px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.8);
+}
+
+/* =========================================
+   5. CLOAK SHOULDERS & CLASPS
+========================================= */
+.cloak-shoulders {
+    position: absolute;
+    top: 130px;
+    left: 40px;
+    width: 320px;
+    height: 120px;
+    z-index: 5;
+}
+.shoulder {
+    position: absolute;
+    top: 0;
+    width: 140px;
+    height: 90px;
+    background: linear-gradient(to bottom, #1d3a24, #07150a);
+    border-radius: 50%;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.8);
+}
+.shoulder.left { left: 0; transform: rotate(-15deg); }
+.shoulder.right { right: 0; transform: rotate(15deg); }
+
+.cowl {
+    position: absolute;
+    top: -10px;
+    left: 80px;
+    width: 160px;
+    height: 60px;
+    background: #0b1a08;
+    border-radius: 50%;
+    z-index: 6;
+    box-shadow: 0 15px 20px rgba(0,0,0,0.9);
+}
+
+.clasp {
+    position: absolute;
+    top: 50px;
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #eef2f5, #7e868b);
+    border-radius: 50%;
+    z-index: 7;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.5), 0 5px 10px rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #333;
+}
+.clasp.left { left: 70px; }
+.clasp.right { right: 70px; }
+.clasp-inner {
+    width: 25px;
+    height: 25px;
+    background: linear-gradient(135deg, #3a4145, #111);
+    border-radius: 50%;
+    border: 2px solid #7e868b;
+}
+
+/* =========================================
+   6. CROSSED ARMS
+========================================= */
+.arms-crossed {
+    position: absolute;
+    top: 180px;
+    left: 45px;
+    width: 310px;
+    height: 120px;
+    z-index: 8;
+}
+
+/* Chainmail Upper Arms */
+.arm.upper {
+    position: absolute;
+    top: 10px;
+    width: 60px;
+    height: 80px;
+    background: radial-gradient(circle, #555 1px, #111 2px);
+    background-size: 6px 6px;
+    border-radius: 30px;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.9);
+}
+.arm.upper.left { left: 10px; transform: rotate(20deg); }
+.arm.upper.right { right: 10px; transform: rotate(-20deg); }
+
+/* Left Forearm (Goes under right forearm) */
+.gauntlet.left-forearm {
+    position: absolute;
+    top: 60px;
+    left: 30px;
+    width: 150px;
+    height: 45px;
+    background: linear-gradient(to bottom, #7e868b, #3a4145, #111);
+    border-radius: 20px;
+    transform: rotate(-15deg);
+    z-index: 9;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.7);
+    border-top: 2px solid rgba(255,255,255,0.4);
+}
+
+/* Right Forearm (Goes over left forearm) */
+.gauntlet.right-forearm {
+    position: absolute;
+    top: 45px;
+    right: 40px;
+    width: 180px;
+    height: 55px;
+    background: linear-gradient(to bottom, #aab1b5, #5a6165, #111);
+    border-radius: 20px 30px 30px 20px;
+    transform: rotate(10deg);
+    z-index: 10;
+    box-shadow: 0 15px 20px rgba(0,0,0,0.8), inset 0 5px 10px rgba(255,255,255,0.3);
+    border-top: 3px solid rgba(255,255,255,0.6);
+}
+
+/* Armor Plates on Forearms */
+.armor-plate {
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    width: 120px;
+    height: 25px;
+    background: linear-gradient(to right, #3a4145, #6e767b, #3a4145);
+    border-radius: 5px;
+    border-top: 1px solid rgba(255,255,255,0.3);
+}
+.armor-plate.small {
+    top: 35px;
+    width: 100px;
+    height: 12px;
+}
+.left-forearm .armor-plate { left: 20px; width: 100px; }
+
+/* Hand / Fingers on Right Gauntlet resting on Left Arm */
+.hand {
+    position: absolute;
+    top: 10px;
+    left: -30px;
+    width: 40px;
+    height: 50px;
+    z-index: 11;
+}
+.finger {
+    width: 35px;
+    height: 12px;
+    background: linear-gradient(to right, #3a4145, #7e868b);
+    margin-bottom: 3px;
+    border-radius: 10px;
+    box-shadow: -2px 2px 4px rgba(0,0,0,0.6);
+    border-left: 1px solid #aab1b5;
+}
+.finger.f1 { transform: rotate(-5deg); width: 35px; }
+.finger.f2 { transform: rotate(0deg); width: 38px; }
+.finger.f3 { transform: rotate(5deg); width: 35px; }
+
+/* =========================================
+   7. HEAD AND HOOD
+========================================= */
+.head-section {
+    position: absolute;
+    top: 10px;
+    left: 125px;
+    width: 150px;
+    height: 180px;
+    z-index: 12;
+}
+.hood-back {
+    position: absolute;
+    top: 0;
+    left: 10px;
+    width: 130px;
+    height: 160px;
+    background-color: #050e07;
+    border-radius: 50% 50% 30% 30%;
+    box-shadow: inset 0 20px 30px rgba(0,0,0,1);
+    z-index: 12;
+}
+
+/* Mask */
+.mask {
+    position: absolute;
     top: 30px;
     left: 20px;
-    border-radius: 50% 50% 0 0;
-    transform-origin: bottom center;
-    transform: rotate(-35deg);
+    width: 110px;
+    height: 130px;
+    background: linear-gradient(135deg, #aab1b5 0%, #6e767b 50%, #4a5155 100%);
+    border-radius: 40% 40% 45% 45%;
+    z-index: 13;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.9), inset -3px -3px 10px rgba(0,0,0,0.6), inset 3px 3px 10px rgba(255,255,255,0.4);
 }
-
-.ear.right {
-    top: 30px;
-    right: 20px;
-    border-radius: 50% 50% 0 0;
-    transform-origin: bottom center;
-    transform: rotate(35deg);
-}
-
-/* Black Ear Tips */
-.ear-tip {
+.mask-top {
     position: absolute;
-    top: -15px;
-    width: 150%;
-    height: 70px;
-    background-color: #000;
-}
-
-.ear.left .ear-tip {
-    left: -15px;
-    transform: rotate(-15deg);
-}
-
-.ear.right .ear-tip {
-    right: -15px;
-    transform: rotate(15deg);
+    top: -5px;
+    left: 10px;
+    width: 90px;
+    height: 30px;
+    background: inherit;
+    border-radius: 50% 50% 0 0;
+    border-bottom: 2px solid rgba(0,0,0,0.4);
 }
 
 /* Eyes */
+.eyes-container {
+    position: absolute;
+    top: 35px;
+    left: 10px;
+    width: 90px;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 5px;
+    z-index: 14;
+}
 .eye {
-    position: absolute;
-    width: 44px;
-    height: 44px;
+    width: 30px;
+    height: 18px;
     background-color: #000;
-    border-radius: 50%;
-    top: 80px;
+    border-radius: 10% 10% 45% 45%;
+    position: relative;
+    box-shadow: inset 0 5px 8px rgba(0,0,0,1), 0 1px 0 rgba(255,255,255,0.3);
+    border-top: 3px solid #222;
 }
+.eye.left { transform: rotate(10deg); }
+.eye.right { transform: rotate(-10deg); }
 
-.eye.left {
-    left: 45px;
-}
-
-.eye.right {
-    right: 45px;
-}
-
-/* Eye Highlights (Pupils) */
-.pupil {
+.glow {
     position: absolute;
-    width: 16px;
-    height: 16px;
-    background-color: #fff;
+    top: 5px;
+    left: 10px;
+    width: 8px;
+    height: 5px;
+    background: radial-gradient(circle, #ff0000 0%, transparent 80%);
     border-radius: 50%;
-    top: 6px;
-    left: 18px;
-    box-shadow: -4px 6px 0 2px rgba(255,255,255,0.2);
+    box-shadow: 0 0 8px 3px rgba(255, 0, 0, 0.4);
 }
+
+/* Brows for angry look */
+.brow {
+    position: absolute;
+    top: 28px;
+    width: 40px;
+    height: 10px;
+    background: linear-gradient(to bottom, #aab1b5, #5a6165);
+    border-radius: 5px;
+    z-index: 15;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.6);
+}
+.brow.left { left: 12px; transform: rotate(15deg); }
+.brow.right { right: 12px; transform: rotate(-15deg); }
 
 /* Cheeks */
 .cheek {
     position: absolute;
-    width: 50px;
-    height: 50px;
-    background-color: #e52521;
-    border: 4px solid #000;
-    border-radius: 50%;
-    top: 130px;
-    z-index: 12;
+    top: 55px;
+    width: 25px;
+    height: 45px;
+    background: linear-gradient(to bottom, #7a8286, #3a4145);
+    border-radius: 10px;
+    box-shadow: inset 1px 1px 3px rgba(255,255,255,0.2), inset -1px -1px 3px rgba(0,0,0,0.5);
 }
-
-.cheek.left {
-    left: -15px;
-}
-
-.cheek.right {
-    right: -15px;
-}
+.cheek.left { left: 5px; transform: rotate(15deg); }
+.cheek.right { right: 5px; transform: rotate(-15deg); }
 
 /* Nose */
 .nose {
     position: absolute;
-    width: 12px;
-    height: 8px;
-    background-color: #000;
-    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-    top: 115px;
-    left: 115px; /* (250 / 2) - 10 = 115 (approx center) */
-}
-
-/* Mouth */
-.mouth-wrapper {
-    position: absolute;
-    width: 80px;
-    height: 80px;
-    top: 130px;
-    left: 81px; /* (250 - 80) / 2 = 85 (adjusting for alignment) */
-    z-index: 11;
-}
-
-.lip {
-    position: absolute;
-    width: 32px;
-    height: 16px;
-    border: 4px solid #000;
-    border-top: none;
-    background-color: #fce205;
-    z-index: 12;
-    top: 0;
-}
-
-.lip.left {
-    left: 11px;
-    border-radius: 0 0 20px 20px;
-    transform-origin: top right;
-    transform: rotate(-15deg);
-    border-right: none;
-}
-
-.lip.right {
-    right: 11px;
-    border-radius: 0 0 20px 20px;
-    transform-origin: top left;
-    transform: rotate(15deg);
-    border-left: none;
-}
-
-.inner-mouth {
-    position: absolute;
-    width: 50px;
-    height: 50px;
-    background-color: #a30000;
-    border: 4px solid #000;
-    border-radius: 0 0 40px 40px;
-    top: 6px;
-    left: 11px;
-    overflow: hidden;
-    z-index: 10;
-}
-
-/* Tongue */
-.inner-mouth::after {
-    content: '';
-    position: absolute;
-    width: 60px;
+    top: 45px;
+    left: 42px;
+    width: 26px;
     height: 40px;
-    background-color: #ff8cb0;
+    background: linear-gradient(to bottom, #9aa2a6, #4a5155);
+    border-radius: 5px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.5), -2px 0 5px rgba(0,0,0,0.5), inset 0 3px 3px rgba(255,255,255,0.4);
+    z-index: 15;
+}
+
+/* Mouthpiece */
+.mouthpiece {
+    position: absolute;
+    bottom: 10px;
+    left: 25px;
+    width: 60px;
+    height: 35px;
+    background: linear-gradient(to bottom, #6e767b, #2a3135);
+    border-radius: 10px 10px 20px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 5px 8px rgba(0,0,0,0.7), inset 0 1px 3px rgba(255,255,255,0.4);
+    border: 1px solid #333;
+    z-index: 16;
+}
+.slit {
+    width: 4px;
+    height: 20px;
+    background-color: #050505;
+    border-radius: 2px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,1), 1px 0px 0 rgba(255,255,255,0.2);
+}
+
+/* Rivets */
+.rivet {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: radial-gradient(circle, #ddd, #444);
     border-radius: 50%;
-    bottom: -10px;
-    left: -9px;
+    box-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+    z-index: 17;
+}
+.r1 { top: 15px; left: 20px; }
+.r2 { top: 15px; right: 20px; }
+.r3 { bottom: 50px; left: 12px; }
+.r4 { bottom: 50px; right: 12px; }
+
+/* Hood framing the mask */
+.hood-top {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: 160px;
+    height: 60px;
+    background: linear-gradient(to bottom, #1d3a24, #0a1907);
+    border-radius: 50% 50% 15% 15%;
+    z-index: 20;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.9), inset 0 2px 5px rgba(255,255,255,0.1);
+    clip-path: ellipse(50% 45% at 50% 40%);
+}
+.hood-flap {
+    position: absolute;
+    top: 25px;
+    width: 40px;
+    height: 170px;
+    background: linear-gradient(to right, #0f2516, #050e07);
+    z-index: 19;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+}
+.hood-flap.left {
+    left: 0;
+    border-radius: 40% 0 0 50%;
+    box-shadow: 10px 0 15px rgba(0,0,0,0.8);
+}
+.hood-flap.right {
+    right: 0;
+    background: linear-gradient(to left, #0f2516, #050e07);
+    border-radius: 0 40% 50% 0;
+    box-shadow: -10px 0 15px rgba(0,0,0,0.8);
 }
